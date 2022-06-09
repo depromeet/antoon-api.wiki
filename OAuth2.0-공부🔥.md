@@ -23,3 +23,13 @@
 ### redis 로그아웃
 - redis를 사용해서 로그아웃을 구현하는 경우에는 우선 redis에서 저장한 refreshToken 정보를 삭제한다
 - 그리고 아직 유효기간이 남아있는 accessToken의 경우 삭제가 불가능하기 때문에 redis내에 해당 엑세스 토큰을 black list로 올려두어 해당 토큰을 통해 로그인을 하는 경우 이를 막는 로직을 로그인 로직에 추가로 구현해둔다
+
+
+### 고민했던 구현 순서
+1. developer.kakao.com 에서 인증 정보 받기 : redirect url, client key? 정보
+2. User, UserRepository 클래스 생성 - 사용자 정보 저장
+3. Spring security 설정, dependency 추가 : gradle security config 클래스 생성
+4. CustomOAuth2UserService 클래스 생성 - 회원 가입, 정보 수정 등 로직 구현
+5. OAuthAttributes 클래스 생성 -> DTO
+6. 로그아웃 구현
+7. Controller 생성..? - /oauth/authorization/kakao
